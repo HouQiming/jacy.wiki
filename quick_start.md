@@ -18,3 +18,18 @@ auto LoadSomethingByIntIndex(int a)
 for i=0:n-1
     LoadSomethingByIntIndex(int(i))
 ```
+
+在赋值前使用不能优化成常量的变量的时候，变量的值会是0值（0，0.0或NULL），比如：
+```javascript
+Writeln(a)
+a=new string
+```
+会输出NULL。
+
+但对于能优化成常量的变量，不管赋值前后，值都是那个常量，比如：
+```javascript
+Writeln(a)
+a=42
+Writeln(a)
+```
+会输出两个42。
