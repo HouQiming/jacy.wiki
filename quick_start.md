@@ -3,3 +3,18 @@
 [和JS的接口](cn_js_interface)
 
 [跨平台问题](cn_cross_platform)
+
+### 常见坑
+
+在这种形式的`for`循环里：
+```javascript
+for i=0:n-1
+```
+`i`的类型是`iptr`。如果传给某个函数的`int`类型参数的话，需要强转成`int(i)`，例如：
+```javascript
+auto LoadSomethingByIntIndex(int a)
+    //...
+
+for i=0:n-1
+    LoadSomethingByIntIndex(int(i))
+```
