@@ -10,7 +10,7 @@
 ```javascript
 for i=0:n-1
 ```
-`i`的类型是`iptr`。如果传给某个函数的`int`类型参数的话，需要强转成`int(i)`，例如：
+`i`的类型会变成`iptr`而非`int`。如果把`i`传给某个函数的`int`类型参数的话，需要强转成`int(i)`，例如：
 ```javascript
 auto LoadSomethingByIntIndex(int a)
     //...
