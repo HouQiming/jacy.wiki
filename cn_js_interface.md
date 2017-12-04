@@ -117,6 +117,14 @@ class CNativeClass
 
 如上所示，`__JS_prototype`需要接收一个`proto`对象（其实是JS中对应于这个JC类的`__prototype__`对象），然后在里面填进去需要暴露的成员和方法。`proto.ExportProperty(this,"成员名")`用来暴露成员名，`proto.ExportMethod(this,"JS里见到的方法名"，JC里的方法名)`用来暴露方法。
 
+### 二进制数据从JC传入JS时的注意事项
+
+JC中的`char[]`和`string`是同一类型，在传入JS时会变成JS字符串，这会造成两点限制：
+- JS中的字符串会被强制intern（加入duktape的全局hash），造成一定的overhead
+- duktape要求字符串必须是UTF-8，虽然目前在单纯进行数据传输时并不会检查这一点，但在某些函数调用时会崩溃，将来duktape升级了可能也会崩溃
+
+需要传递大量二进制数据的时候建议用`u8[]`，传入JS变成`UInt8Array`，就没有这些问题了。
+
 ### 功能限制
 
 任何传给JS的数据都会受到JS语言层面和duktape实现层面的限制：
